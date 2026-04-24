@@ -45,3 +45,6 @@ desktop.ini
 
 # Generated files
 *.pyc
+
+# Archives
+_archive/
