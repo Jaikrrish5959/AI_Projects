@@ -36,9 +36,9 @@ desktop.ini
 # *.pkl
 
 # Datasets (too large for git)
-# 09-plant-disease-detection/dataset/
-# 10-image-classification/dataset/
-# 11-traffic-sign-recognition/dataset/
+09-plant-disease-detection/dataset/
+10-image-classification/dataset/
+11-traffic-sign-recognition/dataset/
 
 # Uploads
 02-face-recognition/uploads/
