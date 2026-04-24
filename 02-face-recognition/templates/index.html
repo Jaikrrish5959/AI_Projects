@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agni Vision | Face Recognition</title>
+    <meta name="description" content="Real-time face recognition and verification system powered by OpenCV FisherFace.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-wrapper">
+
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">AV</div>
+                <div>
+                    <div class="logo-title">Agni Vision</div>
+                    <div class="logo-sub">Face Recognition</div>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><button class="nav-btn active" data-tab="live" onclick="switchTab('live',this)">
+                    <span class="nav-icon">📷</span> Live Camera
+                </button></li>
+                <li><button class="nav-btn" data-tab="upload" onclick="switchTab('upload',this)">
+                    <span class="nav-icon">🖼️</span> Verify Image
+                </button></li>
+                <li><button class="nav-btn" data-tab="add" onclick="switchTab('add',this)">
+                    <span class="nav-icon">👤</span> Add Person
+                </button></li>
+                <li><button class="nav-btn" data-tab="dataset" onclick="switchTab('dataset',this)">
+                    <span class="nav-icon">🗄️</span> Dataset
+                </button></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button class="btn-retrain" id="retrain-btn" onclick="retrainModel()">
+                    <span id="retrain-spinner" class="spinner hidden"></span>
+                    <span id="retrain-label">⚡ Retrain Model</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- STATUS BAR -->
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="dot green"></span>
+                    <span id="status-text">Model Ready</span>
+                </div>
+                <div class="status-item" id="people-count-bar">
+                    Loading dataset...
+                </div>
+            </div>
+
+            <!-- LIVE TAB -->
+            <div id="live-tab" class="tab-content active">
+                <div class="tab-header">
+                    <h2>Live Camera Feed</h2>
+                    <p>Real-time face detection and recognition via your webcam.</p>
+                </div>
+                <div class="live-container glass-panel">
+                    <img id="video-feed" src="{{ url_for('video_feed') }}" alt="Live Video Feed">
+                    <div class="live-badge">
+                        <span class="pulse-dot"></span> LIVE
+                    </div>
+                </div>
+            </div>
+
+            <!-- VERIFY/UPLOAD TAB -->
+            <div id="upload-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Verify Image</h2>
+                    <p>Upload a photo to check if the person exists in the dataset.</p>
+                </div>
+                <div class="glass-panel">
+                    <div class="upload-drop-zone" id="drop-zone">
+                        <div class="upload-icon">📂</div>
+                        <p>Drag & Drop an image here</p>
+                        <span>or</span>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <button class="btn-primary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                    </div>
+
+                    <div id="verify-results" class="results-section hidden">
+                        <div class="results-grid">
+                            <div class="results-left">
+                                <img id="preview-image" src="" alt="Uploaded Image">
+                            </div>
+                            <div class="results-right">
+                                <h3>Detection Results</h3>
+                                <div id="results-list"></div>
+                                <button class="btn-secondary" onclick="resetVerify()">Try Another</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADD PERSON TAB -->
+            <div id="add-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Add New Person</h2>
+                    <p>Upload 1 or more photos of a person to add them to the dataset.</p>
+                </div>
+                <div class="glass-panel">
+                    <div class="form-group">
+                        <label for="person-name">Full Name</label>
+                        <input type="text" id="person-name" placeholder="e.g. Arjun Kumar" class="text-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Photos (any angle, clear face)</label>
+                        <div class="upload-drop-zone small" id="add-drop-zone">
+                            <div class="upload-icon">📸</div>
+                            <p>Drag & Drop photos here</p>
+                            <input type="file" id="add-file-input" accept="image/*" multiple hidden>
+                            <button class="btn-primary" onclick="document.getElementById('add-file-input').click()">Select Photos</button>
+                        </div>
+                        <div id="add-preview-list" class="preview-list"></div>
+                    </div>
+                    <button class="btn-primary full-width" onclick="addPerson()">Save & Add to Dataset</button>
+                    <div id="add-status" class="status-msg hidden"></div>
+                </div>
+            </div>
+
+            <!-- DATASET TAB -->
+            <div id="dataset-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Dataset Manager</h2>
+                    <p>View all people currently in the training dataset.</p>
+                </div>
+                <div class="glass-panel">
+                    <div id="dataset-grid" class="dataset-grid">
+                        <p class="muted">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
