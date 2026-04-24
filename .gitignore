@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+*.whl
+
+# Virtual environments
+venv/
+env/
+.env/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large model files (tracked via Git LFS or excluded)
+# Uncomment the following if you do NOT want to push model files:
+# *.h5
+# *.caffemodel
+# *.pkl
+
+# Datasets (too large for git)
+# 09-plant-disease-detection/dataset/
+# 10-image-classification/dataset/
+# 11-traffic-sign-recognition/dataset/
+
+# Uploads
+02-face-recognition/uploads/
+
+# Generated files
+*.pyc
